@@ -1,5 +1,5 @@
 {-|
-Copyright  :  (C) 2024-2025, Felix Klein
+Copyright  :  (C) 2024-2026, Felix Klein
 License    :  MIT (see the file LICENSE)
 Maintainer :  Felix Klein <felix@qbaylogic.com>
 -}
@@ -7,6 +7,7 @@ Maintainer :  Felix Klein <felix@qbaylogic.com>
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
+{-# LANGUAGE GADTs #-}
 {-# LANGUAGE NoStarIsType #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -16,7 +17,6 @@ Maintainer :  Felix Klein <felix@qbaylogic.com>
 
 module Clash.Class.Finite.Internal.Evidence where
 
-import Data.Constraint (Dict(..))
 import GHC.TypeNats
   ( Nat, type (^), type (<=), type (*), type (+)
 #if !MIN_VERSION_base(4,16,0)
@@ -27,6 +27,8 @@ import GHC.TypeNats
 import GHC.TypeLits.Extra (CLog)
 #endif
 import Unsafe.Coerce (unsafeCoerce)
+
+data Dict a where Dict :: a => Dict a
 
 -- | Evidence that exponentiation can never return a zero result,
 -- except the base is zero.

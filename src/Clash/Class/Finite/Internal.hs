@@ -1,5 +1,5 @@
 {-|
-Copyright  :  (C) 2024-2025, Felix Klein
+Copyright  :  (C) 2024-2026, Felix Klein
 License    :  MIT (see the file LICENSE)
 Maintainer :  Felix Klein <felix@qbaylogic.com>
 -}
@@ -51,7 +51,6 @@ import Control.Applicative (Alternative(..))
 import Control.Arrow (second)
 import Data.Bits (Bits(..), FiniteBits(..))
 import Data.Coerce (coerce)
-import Data.Constraint (Dict(..))
 import Data.Functor.Compose (Compose(..))
 import Data.Functor.Const (Const(..))
 import Data.Functor.Identity (Identity(..))
@@ -79,7 +78,8 @@ import GHC.TypeLits (KnownSymbol)
 
 import Clash.Class.Num (SaturatingNum(..), SaturationMode(..))
 import Clash.Class.Finite.Internal.Evidence
-  ( powPositiveIfPositiveBase, powPositiveImpliesPositiveBase
+  ( Dict(..)
+  , powPositiveIfPositiveBase, powPositiveImpliesPositiveBase
   , mulPositiveImpliesPositiveOperands, zeroLeAdd, powMonotone1
   , powLawsRewrite
 #if !MIN_VERSION_base(4,16,0)
