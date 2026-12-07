@@ -10,9 +10,7 @@ module Clash.Tests.Laws.Finite (tests) where
 
 import Prelude hiding (reverse)
 
-import Control.DeepSeq (NFData)
 import Control.Monad (forM_)
-import Data.Constraint (Dict(..))
 import Data.Functor.Compose (Compose(..))
 import Data.Functor.Const (Const(..))
 import Data.Functor.Identity (Identity(..))
@@ -30,6 +28,7 @@ import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (Assertion, (@=?), testCase)
 
 import Clash.Class.Finite (Finite(..))
+import Clash.Class.Finite.Internal.Evidence
 import Clash.Promoted.Nat (SNatLE(..), SNat(..), compareSNat)
 import Clash.Sized.BitVector (BitVector, Bit)
 import Clash.Sized.Index (Index)
@@ -40,7 +39,7 @@ import Clash.Sized.Vector (Vec, indicesI, iterateI, reverse)
 
 indexOrderLaw ::
   forall a.
-  (NFData a, Show a, Finite a) =>
+  (Show a, Finite a) =>
   Proxy a ->
   Assertion
 indexOrderLaw Proxy =
@@ -48,7 +47,7 @@ indexOrderLaw Proxy =
 
 forwardIterateLaw ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 forwardIterateLaw Proxy =
@@ -56,7 +55,7 @@ forwardIterateLaw Proxy =
 
 backwardIterateLaw ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 backwardIterateLaw Proxy =
@@ -64,7 +63,7 @@ backwardIterateLaw Proxy =
 
 indexIsomorphismLaw ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 indexIsomorphismLaw Proxy =
@@ -72,7 +71,7 @@ indexIsomorphismLaw Proxy =
 
 minimumPredecessor ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 minimumPredecessor Proxy =
@@ -80,7 +79,7 @@ minimumPredecessor Proxy =
 
 maximumSuccessor ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 maximumSuccessor Proxy =
@@ -88,7 +87,7 @@ maximumSuccessor Proxy =
 
 extremes ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Proxy a ->
   Assertion
 extremes Proxy = case compareSNat (SNat @1) (SNat @(ElementCount a)) of
@@ -101,7 +100,7 @@ extremes Proxy = case compareSNat (SNat @1) (SNat @(ElementCount a)) of
 
 boundedCompatibility ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Maybe (Dict (Bounded a)) ->
   Assertion
 boundedCompatibility = \case
@@ -114,7 +113,7 @@ boundedCompatibility = \case
 
 enumCompatibility ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Maybe (Dict (Enum a)) ->
   Assertion
 enumCompatibility = \case
@@ -125,7 +124,7 @@ enumCompatibility = \case
 
 finiteLaws ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a) =>
+  (Show a, Eq a, Finite a) =>
   Maybe (Dict (Bounded a)) ->
   Maybe (Dict (Enum a)) ->
   [TestTree]
@@ -146,7 +145,7 @@ finiteLaws mBounded mEnum =
 
 testFiniteLaws ::
   forall a.
-  (NFData a, Show a, Eq a, Finite a, Typeable a) =>
+  (Show a, Eq a, Finite a, Typeable a) =>
   Maybe (Dict (Bounded a)) ->
   Maybe (Dict (Enum a)) ->
   TestTree
